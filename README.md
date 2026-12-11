@@ -436,6 +436,5 @@ By combining productive capabilities with destination market characteristics, th
 
 ## 19. Acknowledgements
 
-This project was developed as part of the Big Data Analytics course at the African Institute for Mathematical Sciences, AIMS Rwanda.
+The project acknowledges CEPII BACI and the relevant regional trade organisations for providing the data and information used in the analysis. Also, we implement the use of AI as assistant for the workflow codes and the report structure.
 
-The project acknowledges CEPII and the relevant regional trade organisations for providing the data and information used in the analysis.
