@@ -418,15 +418,12 @@ The benchmarking component supports the evaluation of processing efficiency with
 
 ## 17. Future Improvements
 
-- Integration of product descriptions and classifications.
-- Incorporation of transportation and logistics costs.
-- Integration of product-specific tariff information.
-- Incorporation of non-tariff trade barriers.
-- Development of predictive export forecasting models.
-- Automated annual data updates.
-- Cloud deployment of the interactive dashboard.
-- Integration of additional economic indicators.
-- Development of sector-specific export strategies.
+- Add more information about products and trade costs.
+- Consider transport costs and trade restrictions.
+- Use models to predict future export trends.
+- Update the data automatically each year.
+- Make the dashboard available online.
+- Include more economic information to improve export recommendations.
 
 ## 18. Conclusion
 
