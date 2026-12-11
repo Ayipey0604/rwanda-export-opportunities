@@ -26,11 +26,9 @@ The system integrates Apache Spark for large-scale data processing and Streamlit
 - Measure relationships between internationally traded products.
 - Identify potential export diversification opportunities.
 - Evaluate African markets based on import demand and growth.
-- Incorporate regional trade bloc membership.
 - Rank product-market export opportunities.
 - Develop an interactive export recommendation dashboard.
-- Demonstrate scalable big data processing using Apache Spark.
-
+- 
 ## 3. Data Sources
 
 ### CEPII BACI International Trade Database
