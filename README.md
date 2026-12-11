@@ -120,7 +120,7 @@ An RCA value greater than or equal to one indicates a revealed comparative advan
 
 ### 5.3 Product Proximity
 
-Product proximity measures the relationship between two products based on the probability that countries have comparative advantages in both products.
+The Product proximity measures the relationship between two products based on the probability that countries have comparative advantages in both products.
 
 $$
 \phi_{ij} =
@@ -134,7 +134,7 @@ Higher proximity indicates a stronger relationship between products.
 
 ### 5.4 Product Density
 
-Product density measures how closely a potential export product is related to a country's existing productive capabilities.
+The Product density measures how closely a potential export product is related to a country's existing productive capabilities.
 
 $$
 \omega_{cp} =
@@ -417,7 +417,7 @@ The benchmarking component supports the evaluation of processing efficiency with
 - Export opportunity scores represent analytical recommendations rather than guaranteed commercial outcomes.
 
 ## 17. Future Improvements
-
+Is to:
 - Add more information about products and trade costs.
 - Consider transport costs and trade restrictions.
 - Use models to predict future export trends.
@@ -427,11 +427,11 @@ The benchmarking component supports the evaluation of processing efficiency with
 
 ## 18. Conclusion
 
-Rwanda Export Navigator demonstrates how big data analytics, international trade statistics and product space methodology can support export diversification and market intelligence.
+Rwanda's Export Navigator demonstrates how big data analytics, international trade statistics and product space methodology can support export diversification and market intelligence.
 
 By combining productive capabilities with destination market characteristics, the system provides a structured framework for identifying promising export opportunities and supporting evidence-based economic decision-making.
 
 ## 19. Acknowledgements
 
-The project acknowledges CEPII BACI and the relevant regional trade organisations for providing the data and information used in the analysis. Also, we implement the use of AI as assistant for the workflow codes and the report structure.
+The project acknowledges CEPII BACI and the relevant regional trade organisations for providing the data and information used in the analysis. Also, we made use of AI as assistant for the workflow codes and the report structure.
 
