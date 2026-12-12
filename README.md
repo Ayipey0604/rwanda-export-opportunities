@@ -1,6 +1,12 @@
 # rwanda-export-opportunities
 # Rwanda Export Navigator
 
+## Live Interactive Dashboard
+
+Explore the Rwanda Export Navigator:
+
+[Launch Dashboard](https://rwanda-export-navigator.streamlit.app)
+
 ## Big Data Analytics for Export Diversification and Market Intelligence
 
 African Institute for Mathematical Sciences (AIMS Rwanda)
