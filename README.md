@@ -408,6 +408,8 @@ The benchmarking component supports the evaluation of processing efficiency with
 
 ## 16. Project Limitations
 
+Below are the limitations to this project which can be look into in future.
+
 - BACI trade data is available annually rather than monthly.
 - Historical trade growth does not guarantee future growth.
 - Product density is a proxy for productive capabilities.
