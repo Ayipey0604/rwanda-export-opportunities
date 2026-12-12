@@ -1,9 +1,9 @@
-# rwanda-export-opportunities
+# Rwanda-Export-Opportunities
 # Rwanda's Export Navigator
 
 ## Live Interactive Dashboard
 
-Explore the Rwanda Export Navigator:
+You can explore the Rwanda Export Navigator here:
 
 [Launch Dashboard](https://rwanda-export-navigator.streamlit.app)
 
@@ -20,7 +20,7 @@ The project combines international trade data, product space analysis, regional 
 The system integrates Apache Spark for large-scale data processing and Streamlit for interactive visualisation and decision support.
 
 ## 2. Project Objectives
-
+Is to:
 - Identify Rwanda's existing comparative advantages.
 - Analyse historical export capabilities.
 - Measure relationships between internationally traded products.
