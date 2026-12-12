@@ -168,149 +168,60 @@ def load_opportunities():
 
 @st.cache_data(show_spinner=False)
 def load_density():
-
     path = SILVER / "product_density_hs4"
-
-    if not path.exists():
-        return pd.DataFrame()
 
     df = pd.read_parquet(path)
 
-    if "country_code" in df.columns:
-        df = df[
-            df["country_code"].astype(str) == "646"
-        ]
+    df = df[
+        pd.to_numeric(df["country_code"], errors="coerce") == 646
+    ].copy()
 
-    if "product_code" not in df.columns:
-        df = df.rename(
-            columns={"hs4": "product_code"}
-        )
+    df["product_code"] = clean_codes(df["product_code"])
+    df["hs4"] = df["product_code"]
 
-    df["product_code"] = clean_codes(
-        df["product_code"]
-    )
+    for col in ["rca", "density", "year", "potential_export"]:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
 
     return df
 
 
 @st.cache_data(show_spinner=False)
 def load_historical_rca():
-
     path = SILVER / "rca_hs4"
 
-    if not path.exists():
-        return pd.DataFrame()
-
-    dataset = ds.dataset(
+    df = pd.read_parquet(
         path,
-        format="parquet",
-        partitioning="hive",
-        exclude_invalid_files=True
+        filters=[("country_code", "==", 646)]
     )
 
-    columns = dataset.schema.names
-
-    country_column = next(
-        (
-            c for c in [
-                "country_code", "exporter",
-                "country", "exporter_code"
-            ]
-            if c in columns
-        ),
-        None
-    )
-
-    if country_column is None:
-        return pd.DataFrame()
-
-    country_type = str(
-        dataset.schema.field(country_column).type
-    )
-
-    if "string" in country_type:
-        condition = ds.field(country_column).isin(
-            ["646", "RWA", "Rwanda"]
-        )
-    else:
-        condition = ds.field(country_column) == 646
-
-    df = dataset.to_table(
-        filter=condition
-    ).to_pandas()
-
-    for name in ["hs4", "product_code", "product"]:
-        if name in df.columns:
-            df = df.rename(columns={name: "hs4"})
-            df["hs4"] = clean_codes(df["hs4"])
-            break
+    df["product_code"] = clean_codes(df["product_code"])
+    df["hs4"] = df["product_code"]
+    df["rca"] = pd.to_numeric(df["rca"], errors="coerce")
+    df["year"] = pd.to_numeric(df["year"], errors="coerce")
+    df["export_value"] = df["x_cp"]
+    df["trade_value"] = df["x_cp"]
 
     return df
 
 
 @st.cache_data(show_spinner=False)
 def load_proximity(product, year, limit):
-
     path = SILVER / "product_proximity_hs4"
 
-    if not path.exists():
-        return pd.DataFrame()
+    df = pd.read_parquet(path)
 
-    dataset = ds.dataset(
-        path,
-        format="parquet",
-        partitioning="hive",
-        exclude_invalid_files=True
-    )
-
-    type_i = str(
-        dataset.schema.field("product_i").type
-    )
-
-    type_j = str(
-        dataset.schema.field("product_j").type
-    )
-
-    value_i = (
-        product if "string" in type_i
-        else int(product)
-    )
-
-    value_j = (
-        product if "string" in type_j
-        else int(product)
-    )
-
-    condition = (
-        (ds.field("product_i") == value_i)
-        |
-        (ds.field("product_j") == value_j)
-    )
-
-    if "year" in dataset.schema.names:
-
-        year_type = str(
-            dataset.schema.field("year").type
-        )
-
-        year_value = (
-            str(year) if "string" in year_type
-            else int(year)
-        )
-
-        condition = condition & (
-            ds.field("year") == year_value
-        )
-
-    df = dataset.to_table(
-        filter=condition
-    ).to_pandas()
-
-    if df.empty:
-        return df
+    product = str(product).zfill(4)
 
     df["product_i"] = clean_codes(df["product_i"])
     df["product_j"] = clean_codes(df["product_j"])
+
+    df = df[
+        (pd.to_numeric(df["year"], errors="coerce") == int(year))
+        & (
+            (df["product_i"] == product)
+            | (df["product_j"] == product)
+        )
+    ].copy()
 
     df["related_product"] = np.where(
         df["product_i"] == product,
@@ -323,10 +234,7 @@ def load_proximity(product, year, limit):
     ].dropna(subset=["proximity"])
 
     return (
-        df.sort_values(
-            "proximity",
-            ascending=False
-        )
+        df.sort_values("proximity", ascending=False)
         .drop_duplicates("related_product")
         .head(limit)
     )
