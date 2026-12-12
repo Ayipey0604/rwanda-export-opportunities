@@ -122,3 +122,6 @@ print("\nPRODUCT PROXIMITY COMPLETED")
 
 m.unpersist()
 spark.stop()
+
+
+
