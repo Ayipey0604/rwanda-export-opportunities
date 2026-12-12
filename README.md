@@ -437,3 +437,4 @@ By combining productive capabilities with destination market characteristics, th
 
 The project acknowledges CEPII BACI and the relevant regional trade organisations for providing the data and information used in the analysis. Also, we made use of AI as assistant for the workflow codes and the report structure.
 
+
