@@ -95,8 +95,8 @@ International trade datasets are collected, cleaned and transformed into structu
 The preprocessing stage includes:
 
 - Data type standardisation
-- Country code harmonisation
-- Product code standardisation
+- Country code mapping
+- Standardisation of Product code
 - Integration of annual trade datasets
 - Integration of regional trade bloc information
 
