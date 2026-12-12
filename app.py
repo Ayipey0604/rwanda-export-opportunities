@@ -2397,7 +2397,6 @@ elif page == "About the Project":
         "Mathematical Sciences, AIMS Rwanda."
     )
 
-
 st.markdown("""
 <div class="footer">
     <strong>Rwanda Export Navigator</strong>
