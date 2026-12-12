@@ -1,5 +1,5 @@
 # rwanda-export-opportunities
-# Rwanda Export Navigator
+# Rwanda's Export Navigator
 
 ## Live Interactive Dashboard
 
