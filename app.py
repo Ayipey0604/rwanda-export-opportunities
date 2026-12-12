@@ -189,7 +189,7 @@ def load_density():
 @st.cache_data(show_spinner=False)
 def load_historical_rca():
 
-    path = SILVER / "rca"
+    path = Path(__file__).resolve().parent / "outputs" / "rwanda_historical_rca.parquet"
 
     if not path.exists():
         return pd.DataFrame()
