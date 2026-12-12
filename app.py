@@ -883,14 +883,14 @@ if page == "Executive Overview":
         "Download Filtered Opportunities"
     )
 
-    if page == "Historical Trade Analysis":
+elif page == "Historical Trade Analysis":
 
-        st.title("Historical Trade Analysis")
+    st.title("Historical Trade Analysis")
 
-        st.write(
-            "Explore Rwanda's export capabilities "
-            "using annual BACI trade data."
-    )
+    st.write(
+        "Explore Rwanda's export capabilities "
+        "using annual BACI trade data."
+)
 
     try:
         historical = load_historical_rca()
@@ -1661,14 +1661,14 @@ elif page == "Market Intelligence":
         "Download Market Recommendations"
     )
 
-    if page == "Opportunity Explorer":
+elif page == "Opportunity Explorer":
 
-        st.title("Export Opportunity Explorer")
+    st.title("Export Opportunity Explorer")
 
-        search = st.text_input(
-            "Search by HS6 product code or country",
-            placeholder="Example: 090111 or Kenya"
-    )
+    search = st.text_input(
+        "Search by HS6 product code or country",
+        placeholder="Example: 090111 or Kenya"
+)
 
     results = filtered.copy()
 
