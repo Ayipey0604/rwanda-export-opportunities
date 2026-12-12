@@ -1,0 +1,84 @@
+country_code,country_name,country_iso3,trade_bloc,signed,ratified,deposited
+12,Algeria,DZA,AFCFTA,Yes,Yes,Yes
+24,Angola,AGO,AFCFTA,Yes,Yes,Yes
+204,Benin,BEN,AFCFTA,Yes,No,No
+72,Botswana,BWA,AFCFTA,Yes,Yes,Yes
+854,Burkina Faso,BFA,AFCFTA,Yes,Yes,Yes
+108,Burundi,BDI,AFCFTA,Yes,Yes,Yes
+132,Cabo Verde,CPV,AFCFTA,Yes,Yes,Yes
+120,Cameroon,CMR,AFCFTA,Yes,Yes,Yes
+140,Central African Rep.,CAF,AFCFTA,Yes,Yes,Yes
+148,Chad,TCD,AFCFTA,Yes,Yes,Yes
+174,Comoros,COM,AFCFTA,Yes,Yes,Yes
+178,Congo,COG,AFCFTA,Yes,Yes,Yes
+384,CÃ´te d'Ivoire,CIV,AFCFTA,Yes,Yes,Yes
+180,Dem. Rep. of the Congo,COD,AFCFTA,Yes,Yes,Yes
+262,Djibouti,DJI,AFCFTA,Yes,Yes,Yes
+818,Egypt,EGY,AFCFTA,Yes,Yes,Yes
+226,Equatorial Guinea,GNQ,AFCFTA,Yes,Yes,Yes
+232,Eritrea,ERI,AFCFTA,No,No,No
+748,Eswatini,SWZ,AFCFTA,Yes,Yes,Yes
+231,Ethiopia,ETH,AFCFTA,Yes,Yes,Yes
+266,Gabon,GAB,AFCFTA,Yes,Yes,Yes
+270,Gambia,GMB,AFCFTA,Yes,Yes,Yes
+288,Ghana,GHA,AFCFTA,Yes,Yes,Yes
+324,Guinea,GIN,AFCFTA,Yes,Yes,Yes
+624,Guinea-Bissau,GNB,AFCFTA,Yes,Yes,Yes
+404,Kenya,KEN,AFCFTA,Yes,Yes,Yes
+426,Lesotho,LSO,AFCFTA,Yes,Yes,Yes
+430,Liberia,LBR,AFCFTA,Yes,Yes,Yes
+434,Libya,LBY,AFCFTA,Yes,No,No
+450,Madagascar,MDG,AFCFTA,Yes,Yes,Yes
+454,Malawi,MWI,AFCFTA,Yes,Yes,Yes
+466,Mali,MLI,AFCFTA,Yes,Yes,Yes
+478,Mauritania,MRT,AFCFTA,Yes,Yes,Yes
+480,Mauritius,MUS,AFCFTA,Yes,Yes,Yes
+504,Morocco,MAR,AFCFTA,Yes,Yes,Yes
+508,Mozambique,MOZ,AFCFTA,Yes,Yes,Yes
+516,Namibia,NAM,AFCFTA,Yes,Yes,Yes
+562,Niger,NER,AFCFTA,Yes,Yes,Yes
+566,Nigeria,NGA,AFCFTA,Yes,Yes,Yes
+646,Rwanda,RWA,AFCFTA,Yes,Yes,Yes
+678,Sao Tome and Principe,STP,AFCFTA,Yes,Yes,Yes
+686,Senegal,SEN,AFCFTA,Yes,Yes,Yes
+690,Seychelles,SYC,AFCFTA,Yes,Yes,Yes
+694,Sierra Leone,SLE,AFCFTA,Yes,Yes,Yes
+706,Somalia,SOM,AFCFTA,Yes,Yes,No
+710,South Africa,ZAF,AFCFTA,Yes,Yes,Yes
+728,South Sudan,SSD,AFCFTA,Yes,No,No
+729,Sudan,SDN,AFCFTA,Yes,No,No
+768,Togo,TGO,AFCFTA,Yes,Yes,Yes
+788,Tunisia,TUN,AFCFTA,Yes,Yes,Yes
+800,Uganda,UGA,AFCFTA,Yes,Yes,Yes
+834,United Rep. of Tanzania,TZA,AFCFTA,Yes,Yes,Yes
+894,Zambia,ZMB,AFCFTA,Yes,Yes,Yes
+716,Zimbabwe,ZWE,AFCFTA,Yes,Yes,Yes
+108,Burundi,BDI,COMESA,,,
+174,Comoros,COM,COMESA,,,
+180,Dem. Rep. of the Congo,COD,COMESA,,,
+262,Djibouti,DJI,COMESA,,,
+818,Egypt,EGY,COMESA,,,
+232,Eritrea,ERI,COMESA,,,
+748,Eswatini,SWZ,COMESA,,,
+231,Ethiopia,ETH,COMESA,,,
+404,Kenya,KEN,COMESA,,,
+434,Libya,LBY,COMESA,,,
+450,Madagascar,MDG,COMESA,,,
+454,Malawi,MWI,COMESA,,,
+480,Mauritius,MUS,COMESA,,,
+646,Rwanda,RWA,COMESA,,,
+690,Seychelles,SYC,COMESA,,,
+706,Somalia,SOM,COMESA,,,
+729,Sudan,SDN,COMESA,,,
+788,Tunisia,TUN,COMESA,,,
+800,Uganda,UGA,COMESA,,,
+894,Zambia,ZMB,COMESA,,,
+716,Zimbabwe,ZWE,COMESA,,,
+108,Burundi,BDI,EAC,,,
+180,Dem. Rep. of the Congo,COD,EAC,,,
+404,Kenya,KEN,EAC,,,
+646,Rwanda,RWA,EAC,,,
+706,Somalia,SOM,EAC,,,
+728,South Sudan,SSD,EAC,,,
+800,Uganda,UGA,EAC,,,
+834,United Rep. of Tanzania,TZA,EAC,,,
