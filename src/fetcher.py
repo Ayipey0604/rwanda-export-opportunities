@@ -20,3 +20,4 @@ def fetch_page(url, filename):
     print("Saved:", path.name)
     time.sleep(2)
     return path
+    
