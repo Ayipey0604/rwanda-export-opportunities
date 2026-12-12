@@ -14,10 +14,10 @@ st.set_page_config(
 )
 
 ROOT = Path(__file__).resolve().parent
-GOLD = ROOT / "data/gold/export_opportunities"
+GOLD = ROOT / "data/gold/export_opportunities_hs4"
 SILVER = ROOT / "data/silver"
 OUTPUTS = ROOT / "outputs"
-CSV_FILE = OUTPUTS / "top_100_export_opportunities.csv"
+CSV_FILE = OUTPUTS / "top_100_export_opportunities_hs4.csv"
 
 px.defaults.template = "plotly_white"
 
@@ -100,7 +100,7 @@ def clean_codes(series):
     return (
         series.astype("string")
         .str.replace(r"\.0$", "", regex=True)
-        .str.zfill(6)
+        .str.zfill(4)
     )
 
 
@@ -114,27 +114,27 @@ def load_opportunities():
         except Exception:
             df = pd.read_csv(
                 CSV_FILE,
-                dtype={"hs6": str}
+                dtype={"hs4": str}
             )
             source = "Top 100 recommendations"
 
     elif CSV_FILE.exists():
         df = pd.read_csv(
             CSV_FILE,
-            dtype={"hs6": str}
+            dtype={"hs4": str}
         )
         source = "Top 100 recommendations"
 
     else:
         return pd.DataFrame(), "No data found"
 
-    if "hs6" not in df.columns:
+    if "hs4" not in df.columns:
         if "product_code" in df.columns:
             df = df.rename(
-                columns={"product_code": "hs6"}
+                columns={"product_code": "hs4"}
             )
 
-    df["hs6"] = clean_codes(df["hs6"])
+    df["hs4"] = clean_codes(df["hs4"])
 
     numeric_columns = [
         "year", "rca", "density",
@@ -162,7 +162,7 @@ def load_opportunities():
 @st.cache_data(show_spinner=False)
 def load_density():
 
-    path = SILVER / "product_density"
+    path = SILVER / "product_density_hs4"
 
     if not path.exists():
         return pd.DataFrame()
@@ -176,7 +176,7 @@ def load_density():
 
     if "product_code" not in df.columns:
         df = df.rename(
-            columns={"hs6": "product_code"}
+            columns={"hs4": "product_code"}
         )
 
     df["product_code"] = clean_codes(
@@ -189,7 +189,7 @@ def load_density():
 @st.cache_data(show_spinner=False)
 def load_historical_rca():
 
-    path = Path(__file__).resolve().parent / "outputs" / "rwanda_historical_rca.parquet"
+    path = SILVER / "rca_hs4"
 
     if not path.exists():
         return pd.DataFrame()
@@ -232,10 +232,10 @@ def load_historical_rca():
         filter=condition
     ).to_pandas()
 
-    for name in ["hs6", "product_code", "product"]:
+    for name in ["hs4", "product_code", "product"]:
         if name in df.columns:
-            df = df.rename(columns={name: "hs6"})
-            df["hs6"] = clean_codes(df["hs6"])
+            df = df.rename(columns={name: "hs4"})
+            df["hs4"] = clean_codes(df["hs4"])
             break
 
     return df
@@ -244,7 +244,7 @@ def load_historical_rca():
 @st.cache_data(show_spinner=False)
 def load_proximity(product, year, limit):
 
-    path = SILVER / "product_proximity"
+    path = SILVER / "product_proximity_hs4"
 
     if not path.exists():
         return pd.DataFrame()
@@ -376,7 +376,7 @@ def top_markets(df):
     return (
         df.groupby("market_name")
         .agg(
-            opportunities=("hs6", "count"),
+            opportunities=("hs4", "count"),
             average_score=("opportunity_score", "mean"),
             best_score=("opportunity_score", "max"),
             total_demand=("total_imports", "sum")
@@ -392,7 +392,7 @@ def top_markets(df):
 def top_products(df):
 
     return (
-        df.groupby("hs6")
+        df.groupby("hs4")
         .agg(
             average_score=("opportunity_score", "mean"),
             best_score=("opportunity_score", "max"),
@@ -439,7 +439,7 @@ if data.empty:
 
 
 required_columns = [
-    "hs6", "market_name", "year",
+    "hs4", "market_name", "year",
     "rca", "density", "total_imports",
     "opportunity_score", "priority"
 ]
@@ -455,7 +455,7 @@ if missing:
 
 data = data.dropna(
     subset=[
-        "year", "hs6", "market_name",
+        "year", "hs4", "market_name",
         "opportunity_score"
     ]
 ).copy()
@@ -495,6 +495,7 @@ with st.sidebar:
             "Market Intelligence",
             "Opportunity Explorer",
             "Regional Trade Blocs",
+            "EAC Country Comparison",
             "Big Data Architecture",
             "Reports and Downloads",
             "About the Project"
@@ -630,7 +631,7 @@ if page == "Executive Overview":
 
     b.metric(
         "Potential Products",
-        filtered["hs6"].nunique()
+        filtered["hs4"].nunique()
     )
 
     c.metric(
@@ -685,7 +686,7 @@ if page == "Executive Overview":
                 ["market_name", "market_iso3"]
             )
             .agg(
-                opportunities=("hs6", "count"),
+                opportunities=("hs4", "count"),
                 average_score=("opportunity_score", "mean"),
                 best_score=("opportunity_score", "max")
             )
@@ -759,7 +760,7 @@ if page == "Executive Overview":
     top = filtered.head(top_n).copy()
 
     top["opportunity"] = (
-        top["hs6"] + " - " + top["market_name"]
+        top["hs4"] + " - " + top["market_name"]
     )
 
     horizontal_bar(
@@ -787,7 +788,7 @@ if page == "Executive Overview":
         horizontal_bar(
             top_products(filtered).head(top_n),
             "best_score",
-            "hs6",
+            "hs4",
             "Most Promising Products",
             "density"
         )
@@ -844,7 +845,7 @@ if page == "Executive Overview":
         y="opportunity_score",
         size=size_column,
         color="priority",
-        hover_data=["hs6", "market_name", "rca"],
+        hover_data=["hs4", "market_name", "rca"],
         size_max=45,
         title="Density, Demand and Opportunity Score"
     ), 550)
@@ -903,7 +904,7 @@ elif page == "Historical Trade Analysis":
         st.warning("Historical RCA data is unavailable.")
 
     elif not {
-        "year", "hs6", "rca"
+        "year", "hs4", "rca"
     }.issubset(historical.columns):
 
         st.warning("Historical RCA columns need adjustment.")
@@ -922,7 +923,7 @@ elif page == "Historical Trade Analysis":
         )
 
         historical = historical.dropna(
-            subset=["year", "rca", "hs6"]
+            subset=["year", "rca", "hs4"]
         )
 
         if historical.empty:
@@ -953,7 +954,7 @@ elif page == "Historical Trade Analysis":
         ].copy()
 
         historical = historical.drop_duplicates(
-            subset=["year", "hs6"]
+            subset=["year", "hs4"]
         )
 
         historical["competitive"] = (
@@ -963,7 +964,7 @@ elif page == "Historical Trade Analysis":
         annual = (
             historical.groupby("year")
             .agg(
-                recorded_products=("hs6", "nunique"),
+                recorded_products=("hs4", "nunique"),
                 competitive_products=("competitive", "sum"),
                 average_rca=("rca", "mean")
             )
@@ -979,7 +980,7 @@ elif page == "Historical Trade Analysis":
 
         b.metric(
             "Distinct Products",
-            historical["hs6"].nunique()
+            historical["hs4"].nunique()
         )
 
         c.metric(
@@ -1087,8 +1088,8 @@ elif page == "Historical Trade Analysis":
             animation_frame="year",
             orientation="h",
             color="rca",
-            text="hs6",
-            hover_data=["hs6"],
+            text="hs4",
+            hover_data=["hs4"],
             color_continuous_scale="Greens",
             range_x=[
                 0,
@@ -1107,7 +1108,7 @@ elif page == "Historical Trade Analysis":
         section("Individual Product RCA History")
 
         products = sorted(
-            historical["hs6"].unique()
+            historical["hs4"].unique()
         )
 
         selected_products = st.multiselect(
@@ -1117,14 +1118,14 @@ elif page == "Historical Trade Analysis":
         )
 
         history = historical[
-            historical["hs6"].isin(selected_products)
+            historical["hs4"].isin(selected_products)
         ].sort_values("year")
 
         fig = px.line(
             history,
             x="year",
             y="rca",
-            color="hs6",
+            color="hs4",
             markers=True,
             title="Historical RCA by Product"
         )
@@ -1149,7 +1150,7 @@ elif page == "Historical Trade Analysis":
         horizontal_bar(
             comparison,
             "rca",
-            "hs6",
+            "hs4",
             f"Leading Products in {comparison_year}",
             "rca"
         )
@@ -1321,7 +1322,7 @@ elif page == "Product Space":
         )
 
         selected_product = st.selectbox(
-            "Select an HS6 product",
+            "Select an HS4 product",
             products
         )
 
@@ -1572,7 +1573,7 @@ elif page == "Market Intelligence":
 
     a.metric(
         "Potential Products",
-        market_data["hs6"].nunique()
+        market_data["hs4"].nunique()
     )
 
     b.metric(
@@ -1597,7 +1598,7 @@ elif page == "Market Intelligence":
         horizontal_bar(
             market_data.head(top_n),
             "opportunity_score",
-            "hs6",
+            "hs4",
             f"Leading Products for {selected_market}",
             "density"
         )
@@ -1610,7 +1611,7 @@ elif page == "Market Intelligence":
                 "total_imports"
             ),
             "total_imports",
-            "hs6",
+            "hs4",
             "Products with Highest Import Demand",
             "total_imports"
         )
@@ -1630,7 +1631,7 @@ elif page == "Market Intelligence":
             x="total_imports",
             y="import_growth",
             color="opportunity_score",
-            hover_name="hs6",
+            hover_name="hs4",
             log_x=True,
             title="Import Demand versus Import Growth"
         )
@@ -1666,8 +1667,8 @@ elif page == "Opportunity Explorer":
     st.title("Export Opportunity Explorer")
 
     search = st.text_input(
-        "Search by HS6 product code or country",
-        placeholder="Example: 090111 or Kenya"
+        "Search by HS4 product code or country",
+        placeholder="Example: 0901 or Kenya"
 )
 
     results = filtered.copy()
@@ -1675,7 +1676,7 @@ elif page == "Opportunity Explorer":
     if search:
 
         results = results[
-            results["hs6"].str.contains(
+            results["hs4"].str.contains(
                 search,
                 case=False,
                 regex=False,
@@ -1729,7 +1730,7 @@ elif page == "Opportunity Explorer":
         )
 
         columns = [
-            "rank", "hs6", "market_name",
+            "rank", "hs4", "market_name",
             "rca", "density", "total_imports",
             "import_growth", "opportunity_score",
             "priority"
@@ -1748,7 +1749,7 @@ elif page == "Opportunity Explorer":
         choices["label"] = (
             choices["rank"].astype(str)
             + ". "
-            + choices["hs6"]
+            + choices["hs4"]
             + " - "
             + choices["market_name"]
         )
@@ -1786,7 +1787,7 @@ elif page == "Opportunity Explorer":
         with right:
 
             st.subheader(
-                f"{opportunity['hs6']} - "
+                f"{opportunity['hs4']} - "
                 f"{opportunity['market_name']}"
             )
 
@@ -1890,7 +1891,7 @@ elif page == "Opportunity Explorer":
         section("Alternative Destination Markets")
 
         alternatives = filtered[
-            filtered["hs6"] == opportunity["hs6"]
+            filtered["hs4"] == opportunity["hs4"]
         ].head(top_n)
 
         horizontal_bar(
@@ -1904,7 +1905,7 @@ elif page == "Opportunity Explorer":
         comparison = results.head(top_n).copy()
 
         comparison["Product-Market"] = (
-            comparison["hs6"]
+            comparison["hs4"]
             + " - "
             + comparison["market_name"]
         )
@@ -2046,6 +2047,23 @@ elif page == "Regional Trade Blocs":
         "does not guarantee preferential tariffs "
         "for every product."
     )
+
+
+elif page == "EAC Country Comparison":
+    st.title("EAC Country Comparison — HS4")
+    path = SILVER / "eac_comparison_hs4"
+    if not path.exists():
+        st.warning("Run src/compare_eac_hs4.py first.")
+    else:
+        comparison = pd.read_parquet(path)
+        years = sorted(comparison["year"].unique())
+        year = st.select_slider("Comparison year", options=years, value=years[-1])
+        current = comparison[comparison["year"] == year]
+        for metric, label in [("total_exports", "Total exports (source units)"), ("exported_products", "Exported products"), ("competitive_products", "Competitive products (RCA ≥ 1)"), ("average_rca", "Average RCA")]:
+            chart(px.bar(current.sort_values(metric, ascending=False), x="country_name", y=metric, color="country_name", title=label))
+            chart(px.line(comparison.sort_values("year"), x="year", y=metric, color="country_name", markers=True, title=label + " over time"))
+        st.dataframe(current, hide_index=True, use_container_width=True)
+        download_data(comparison, "eac_comparison_hs4.csv", "Download EAC comparison")
 
 
 elif page == "Big Data Architecture":
@@ -2263,7 +2281,7 @@ elif page == "Reports and Downloads":
             "Download Market Summary"
         )
 
-    section("Generated Research Visualisations")
+    section("Generated Research Visualisations — original HS6 analysis")
 
     figures = sorted(
         (OUTPUTS / "figures").glob("*.png")

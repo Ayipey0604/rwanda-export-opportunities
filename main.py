@@ -13,7 +13,13 @@ STAGES = [
     ("Product Density", "src/calculate_density.py"),
     ("Market Analysis", "src/analyse_markets.py"),
     ("Export Recommendation", "src/recommender.py"),
-    ("Research Visualisations", "src/visualisations.py")
+    ("Research Visualisations", "src/visualisations.py"),
+    ("HS4 RCA", "src/calculate_rca_hs4.py"),
+    ("HS4 Proximity", "src/product_proximity_hs4.py"),
+    ("HS4 Density", "src/calculate_density_hs4.py"),
+    ("EAC Comparison", "src/compare_eac_hs4.py"),
+    ("HS4 Market Analysis", "src/analyse_markets_hs4.py"),
+    ("HS4 Recommendations", "src/recommender_hs4.py")
 ]
 
 
