@@ -106,6 +106,13 @@ def clean_codes(series):
 
 @st.cache_data(show_spinner=False)
 def load_opportunities():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent
+
+    GOLD = root / "data/gold/export_opportunities_hs4"
+    CSV_FILE = root / "outputs/top_100_export_opportunities_hs4.csv"
+
 
     if GOLD.exists():
         try:
