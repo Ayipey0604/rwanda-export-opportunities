@@ -2,7 +2,7 @@ from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark import StorageLevel
 
-# Start Spark with optimized settings
+
 spark = (
 SparkSession.builder
 .appName("Product Proximity")
@@ -15,15 +15,15 @@ SparkSession.builder
 
 spark.sparkContext.setLogLevel("ERROR")
 
-# Load RCA results
+
 rca = spark.read.parquet("data/silver/rca")
 
-# Latest available year
+
 year = rca.agg(F.max("year")).first()[0]
 
 print("Analysis year:", year)
 
-# Competitive country-product combinations
+
 m = (
 rca.filter(
 (F.col("year") == year) &
@@ -41,7 +41,7 @@ ubiquity = m.groupBy("product_code").agg(
 F.count("*").alias("ubiquity")
 )
 
-# Generate each unordered product pair once
+
 pairs = (
 m.alias("a")
 .join(m.alias("b"), "country_code")
@@ -55,14 +55,14 @@ F.col("b.product_code").alias("product_j")
 )
 )
 
-# Count common competitive exporters
+
 cooccurrence = pairs.groupBy(
 "product_i", "product_j"
 ).agg(
 F.count("*").alias("common")
 )
 
-# Product ubiquities
+
 u_i = ubiquity.select(
 F.col("product_code").alias("product_i"),
 F.col("ubiquity").alias("u_i")
@@ -86,14 +86,14 @@ F.greatest("u_i", "u_j")
 .withColumn("year", F.lit(year))
 )
 
-# Save intermediate results
+
 temp = "data/silver/proximity_temp"
 
 proximity.write.mode("overwrite").parquet(temp)
 
 proximity = spark.read.parquet(temp)
 
-# Restore symmetric product relationships
+
 reverse = proximity.select(
 F.col("product_j").alias("product_i"),
 F.col("product_i").alias("product_j"),

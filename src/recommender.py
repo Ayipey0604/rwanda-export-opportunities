@@ -2,7 +2,7 @@ from pathlib import Path
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-# Create Spark session
+
 spark = (
 SparkSession.builder
 .appName("Export Opportunity Recommender")
@@ -16,22 +16,22 @@ spark.sparkContext.setLogLevel("ERROR")
 
 RWANDA = 646
 
-# Load product density and RCA
+
 density = spark.read.parquet(
 "data/silver/product_density"
 )
 
-# Load market opportunities
+
 markets = spark.read.parquet(
 "data/silver/market_opportunities"
 )
 
-# Select latest analysis year
+
 year = density.agg(F.max("year")).first()[0]
 
 print("Analysis year:", year)
 
-# Select Rwanda's potential export products
+
 products = density.filter(
 (F.col("country_code") == RWANDA) &
 (F.col("year") == year) &
@@ -46,7 +46,7 @@ F.col("product_code").alias("hs6"),
 "year"
 )
 
-# Select regional markets
+
 markets = markets.filter(
 (F.col("year") == year) &
 (F.col("importer") != RWANDA) &
@@ -58,25 +58,25 @@ markets = markets.filter(
 )
 )
 
-# Combine products with potential markets
+
 opportunities = products.join(
 markets,
 ["hs6", "year"],
 "inner"
 )
 
-# Check that opportunities exist
+
 if opportunities.limit(1).count() == 0:
     spark.stop()
     raise ValueError("No matching export opportunities found.")
 
-# Log transformation of market demand
+
 opportunities = opportunities.withColumn(
 "log_demand",
 F.log1p("remaining_market")
 )
 
-# Calculate maximum values for normalization
+
 stats = opportunities.agg(
 F.max("density").alias("max_density"),
 F.max("log_demand").alias("max_demand")
@@ -85,13 +85,13 @@ F.max("log_demand").alias("max_demand")
 max_density = stats["max_density"]
 max_demand = stats["max_demand"]
 
-# Product feasibility score
+
 opportunities = opportunities.withColumn(
 "density_score",
 F.col("density") / F.lit(max_density)
 )
 
-# Comparative advantage readiness score
+
 opportunities = opportunities.withColumn(
 "rca_score",
 F.least(
@@ -103,15 +103,13 @@ F.coalesce(F.col("rca"), F.lit(0.0))
 )
 )
 
-# Market demand score
+
 opportunities = opportunities.withColumn(
 "demand_score",
 F.col("log_demand") / F.lit(max_demand)
 )
 
-# Import growth score
-# Growth is capped between -100% and 100%
-# Missing growth receives a neutral score
+
 
 opportunities = opportunities.withColumn(
 "growth_score",
@@ -129,7 +127,7 @@ F.lit(0.0)
 ) / 200
 )
 
-# Regional trade preference score
+
 opportunities = opportunities.withColumn(
 "trade_bloc_score",
 F.when(F.col("eac") == 1, 1.0)
@@ -138,7 +136,7 @@ F.when(F.col("eac") == 1, 1.0)
 .otherwise(0.0)
 )
 
-# Final weighted opportunity score
+
 opportunities = opportunities.withColumn(
 "opportunity_score",
 100 * (
@@ -150,7 +148,7 @@ opportunities = opportunities.withColumn(
 )
 )
 
-# Classify export opportunities
+
 opportunities = opportunities.withColumn(
 "priority",
 F.when(
@@ -198,14 +196,14 @@ results.write.mode("overwrite").parquet(output)
 # Load saved results
 results = spark.read.parquet(output)
 
-# Rank opportunities
+
 ranked = results.orderBy(
 F.desc("opportunity_score"),
 F.asc("hs6"),
 F.asc("importer")
 )
 
-# Display top 20 opportunities
+
 print("\nTOP 20 EXPORT OPPORTUNITIES")
 
 ranked.select(

@@ -11,7 +11,7 @@ spark = (
 
 spark.sparkContext.setLogLevel("ERROR")
 
-# Locate BACI trade files
+
 files = sorted(Path("data").rglob("BACI*.csv"))
 
 if not files:
@@ -19,14 +19,14 @@ if not files:
 
 print("BACI files found:", len(files))
 
-# Read trade data
+
 trade = spark.read.csv(
     [str(file) for file in files],
     header=True,
     inferSchema=True
 )
 
-# Select required variables
+
 trade = trade.select(
     F.col("t").cast("int").alias("year"),
     F.col("i").cast("int").alias("country_code"),
@@ -34,33 +34,33 @@ trade = trade.select(
     F.col("v").cast("double").alias("export_value")
 )
 
-# Remove invalid observations
+
 trade = trade.dropna().filter(
     F.col("export_value") > 0
 )
 
-# Total exports by country and product
+
 country_product = trade.groupBy(
     "year", "country_code", "product_code"
 ).agg(
     F.sum("export_value").alias("x_cp")
 )
 
-# Total exports by country
+
 country_total = country_product.groupBy(
     "year", "country_code"
 ).agg(
     F.sum("x_cp").alias("x_c")
 )
 
-# Total world exports by product
+
 product_total = country_product.groupBy(
     "year", "product_code"
 ).agg(
     F.sum("x_cp").alias("x_p")
 )
 
-# Total world exports
+
 world_total = country_product.groupBy(
     "year"
 ).agg(
@@ -75,14 +75,14 @@ rca = (
     .join(world_total, ["year"])
 )
 
-# Calculate Revealed Comparative Advantage
+
 rca = rca.withColumn(
     "rca",
     (F.col("x_cp") / F.col("x_c")) /
     (F.col("x_p") / F.col("x_w"))
 )
 
-# Binary comparative advantage indicator
+
 rca = rca.withColumn(
     "m_cp",
     F.when(F.col("rca") >= 1, 1).otherwise(0)

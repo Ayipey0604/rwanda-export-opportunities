@@ -13,24 +13,24 @@ SparkSession.builder
 
 spark.sparkContext.setLogLevel("ERROR")
 
-# Rwanda country code
+
 RWANDA = 646
 
-# Load datasets
+
 rca = spark.read.parquet("data/silver/rca")
 
 proximity = spark.read.parquet(
 "data/silver/product_proximity"
 )
 
-# Select analysis year
+
 year = proximity.agg(F.max("year")).first()[0]
 
 print("Analysis year:", year)
 
 proximity = proximity.filter(F.col("year") == year)
 
-# Include both directions of product proximity
+
 pairs = proximity.select(
 "product_i", "product_j", "proximity"
 )
@@ -55,7 +55,7 @@ rca.filter(
 .select("product_code", "rca", "m_cp")
 )
 
-# Rwanda's competitive products
+
 competitive = (
 rwanda.filter(F.col("rca") >= 1)
 .select(
@@ -75,7 +75,7 @@ weighted = weighted.fillna(
 0, subset=["competitive"]
 )
 
-# Calculate numerator and denominator
+
 density = weighted.groupBy("product_i").agg(
 F.sum(
 F.col("proximity") * F.col("competitive")
@@ -108,7 +108,7 @@ density = density.fillna(
 0, subset=["rca", "m_cp"]
 )
 
-# Identify potential new export products
+
 density = density.withColumn(
 "potential_export",
 F.when(F.col("rca") < 1, 1).otherwise(0)

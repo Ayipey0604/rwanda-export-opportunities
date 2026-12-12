@@ -14,7 +14,7 @@ spark.sparkContext.setLogLevel("ERROR")
 
 df = spark.read.parquet("data/silver/rca")
 
-# Convert HS6 to HS4 and aggregate export values
+
 exports = (
     df.withColumn(
         "product_code",

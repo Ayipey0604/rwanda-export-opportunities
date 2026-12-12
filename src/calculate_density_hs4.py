@@ -58,7 +58,7 @@ capabilities = rwanda.select(
     F.col("m_cp").alias("competitive")
 )
 
-# Calculate numerator and denominator
+
 density = (
     links.join(
         capabilities,
@@ -84,7 +84,7 @@ density = (
     )
 )
 
-# Include all available HS4 products
+
 products = (
     rca.filter(F.col("year") == year)
     .select("product_code")

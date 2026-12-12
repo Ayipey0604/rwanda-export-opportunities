@@ -3,7 +3,7 @@ from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
-# Create Spark session
+
 spark = (
 SparkSession.builder
 .appName("Market Opportunity Analysis")
@@ -17,31 +17,31 @@ spark.sparkContext.setLogLevel("ERROR")
 
 RWANDA = 646
 
-# Load BACI trade data
+
 trade = spark.read.parquet(
 "data/silver/baci_parquet"
 )
 
-# Load trade bloc membership
+
 blocs = spark.read.csv(
 "data/silver/trade_blocs/trade_bloc_membership.csv",
 header=True,
 inferSchema=True
 )
 
-# Select latest available year
+
 year = trade.agg(F.max("year")).first()[0]
 
 print("Analysis year:", year)
 
-# Clean and select relevant trade records
+
 trade = trade.filter(
 (F.col("trade_value") > 0) &
 (F.col("importer") != RWANDA) &
 (F.col("year").isin(year, year - 1))
 )
 
-# Calculate total imports by market and product
+
 imports = trade.groupBy(
 "year", "importer", "hs6"
 ).agg(
@@ -184,7 +184,7 @@ membership,
 subset=["eac", "comesa", "afcfta"]
 )
 
-# Load country names
+
 countries = spark.read.csv(
 "data/reference/country_codes_V202601.csv",
 header=True,
@@ -203,12 +203,12 @@ countries,
 "left"
 )
 
-# Save results
+
 output = "data/silver/market_opportunities"
 
 markets.write.mode("overwrite").parquet(output)
 
-# Display regional market opportunities
+
 print("\nTOP REGIONAL MARKET OPPORTUNITIES")
 
 results = spark.read.parquet(output)

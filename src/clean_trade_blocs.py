@@ -12,22 +12,22 @@ COUNTRY_FILE = Path(
 
 OUTPUT_FILE = TRADE_DIR / "trade_bloc_membership.csv"
 
-# Load BACI country reference
+
 countries = pd.read_csv(COUNTRY_FILE)
 
-# Exclude historical country codes
+
 historical_codes = [58, 280, 736]
 
 countries = countries[
     ~countries["country_code"].isin(historical_codes)
 ].copy()
 
-# Ensure ISO3 country codes are unique
+
 assert countries["country_iso3"].is_unique, (
     "Duplicate ISO3 country codes remain"
 )
 
-# Standardize country names
+
 def normalize(name):
     name = str(name).strip().lower()
     name = re.sub(r"\[.*?\]", "", name)
@@ -45,12 +45,12 @@ countries["key"] = countries["country_name"].apply(
 normalize
 )
 
-# Country name lookup
+
 lookup = dict(
 zip(countries["key"], countries["country_iso3"])
 )
 
-# Alternative country names
+
 aliases = {
 "dr congo": "COD",
 "central african republic": "CAF",
@@ -74,7 +74,7 @@ aliases = {
 
 lookup.update(aliases)
 
-# COMESA regional headings
+
 headings = {
 "horn of africa countries",
 "north african countries",
@@ -87,7 +87,7 @@ headings = {
 records = []
 unmatched = []
 
-# Process each trade bloc
+
 for bloc in ["eac", "comesa", "afcfta"]:
 
     df = pd.read_csv(
@@ -128,10 +128,10 @@ for bloc in ["eac", "comesa", "afcfta"]:
             "deposited": deposited
         })
 
-# Create unified dataset
+
 membership = pd.DataFrame(records)
 
-# Attach BACI country codes and names
+
 membership = membership.merge(
     countries[
         [
@@ -157,14 +157,14 @@ membership = membership[
     ]
 ]
 
-# Remove duplicates
+
 membership = membership.drop_duplicates()
 
 membership = membership.sort_values(
     ["trade_bloc", "country_name"]
 )
 
-# Save cleaned dataset
+
 membership.to_csv(OUTPUT_FILE, index=False)
 
 # Display results
