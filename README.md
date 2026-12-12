@@ -31,7 +31,7 @@ The system integrates Apache Spark for large-scale data processing and Streamlit
 - 
 ## 3. Data Sources
 
-### CEPII BACI International Trade Database
+### CEPII BACI International Trade  Database
 
 In the project, we used annual international bilateral trade data covering 2017 to 2024.
 
